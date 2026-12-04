@@ -1,0 +1,2870 @@
+From 4c59e3708c2bb2f6773fc1ce5e2b595538c6abaa Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 21:23:26 -0300
+Subject: [PATCH] Unifica Quem Somos e Contato na home, reescreve CSS e melhora
+ responsividade
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Seções #quem-somos e #contato dentro do index.html; nav com âncoras
+- sobreNos.html e contato.html viram redirecionamentos
+- indexStyle.css reescrito (menu mobile, grid responsivo, formulário acessível)
+- Remove sobreNosStyle.css e contatoStyle.css
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011QZASRHt3DcywhPuKcB1Cy
+---
+ contato.html      |  111 +---
+ contatoStyle.css  |  431 ----------------
+ index.html        |  325 +++++++++---
+ indexStyle.css    | 1225 ++++++++++++++++++++++++++++-----------------
+ sobreNos.html     |  158 +-----
+ sobreNosStyle.css |  537 --------------------
+ 6 files changed, 1033 insertions(+), 1754 deletions(-)
+ delete mode 100644 contatoStyle.css
+ delete mode 100644 sobreNosStyle.css
+
+diff --git a/contato.html b/contato.html
+index 2d5f0bf..955e509 100644
+--- a/contato.html
++++ b/contato.html
+@@ -1,111 +1,14 @@
+ <!DOCTYPE html>
+-<html lang="en">
+-
++<html lang="pt-br">
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-    <link rel="stylesheet" href="contatoStyle.css">
+-    <link rel="preconnect" href="https://fonts.googleapis.com">
+-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-    <link
+-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+-        rel="stylesheet">
+-        <link rel="icon" type="image/png" href="iconLogo.png">
+-    <title>AccesHire</title>
++    <title>AccessHire</title>
++    <link rel="canonical" href="index.html#contato">
++    <meta http-equiv="refresh" content="0; url=index.html#contato">
++    <script>location.replace("index.html#contato");</script>
+ </head>
+-
+ <body>
+-    <nav>
+-        <div class="navLogo">
+-            <a href="index.html">
+-                <h1>Access<span>Hire</span></h1>
+-            </a>
+-        </div>
+-        <div class="navLinks">
+-            <a href="sobreNos.html">Quem Somos</a>
+-            <a href="contato.html">Contato</a>
+-        </div>
+-        </div>
+-    </nav>
+-
+-    <div class="container">
+-        <div class="">
+-            <h1>Entre em contato</h1>
+-        </div>
+-
+-        <div class="inputBox1">
+-            <div class="textInput">
+-                <p>Nome</p>
+-                <input type="text" placeholder="Nome" name="" id="">
+-            </div>
+-            <div>
+-                <p>Email</p>
+-                <input type="text" placeholder="Email" name="" id="">
+-            </div>
+-            <div>
+-                <p>Telefone com DDD</p>
+-                <input type="text" placeholder="(xx) xxxxx-xxxx" name="" id="">
+-            </div>
+-        </div>
+-
+-        <div class="inputBox2">
+-            <div class="textInput">
+-                <p>Assunto</p>
+-                <input type="text" placeholder="Qual o tema da conversa?" name="" id="">
+-            </div>
+-            <div class="textInput">
+-                <p>Como nos conheceu?</p>
+-                <input type="text" placeholder="Conte para gente!" name="" id="">
+-            </div>
+-        </div>
+-
+-        <div class="inputBox3">
+-            <div class="textInput">
+-                <p>Mensagem</p>
+-                <textarea name="" id="" placeholder="Texto do seu parágrafo"></textarea>
+-            </div>
+-        </div>
+-
+-
+-        <div class="cadButton">
+-            <a href="">
+-                <button>Enviar</button>
+-            </a>
+-        </div>
+-    </div>
+-    <footer class="siteFooter">
+-
+-        <div class="footerCol footerAbout">
+-            <h3>INTEGRANTES</h3>
+-            <ul class="footerMembers">
+-                <li>Diego André Rantes Davila</li>
+-                <li>Guilherme Akira Suma</li>
+-                <li>Guilherme Isaac de Oliveria Almeida</li>
+-                <li>Guilherme Pereira Maciel</li>
+-                <li>Gustavo dos Santos Ferreira</li>
+-            </ul>
+-            <p class="footerCopy">© 2026 AcessHire</p>
+-        </div>
+-
+-        <div class="footerCol footerNav">
+-            <h4>NAVEGAÇÃO</h4>
+-            <ul>
+-                <li><a href="sobreNos.html">Quem Somos</a></li>
+-                <li><a href="vagas.html">Vagas</a></li>
+-                <li><a href="contato.html">Contato</a></li>
+-                <li><a href="login.html">Entrar</a></li>
+-                <li><a href="cadastro.html">Cadastre-se</a></li>
+-            </ul>
+-        </div>
+-
+-        <div class="footerCol footerBrand">
+-            <h4>ACCESS<span>HIRE</span></h4>
+-            <div class="footerImage">
+-                <img src="logo.png" alt="LOGO">
+-            </div>
+-        </div>
+-
+-    </footer>
++    <p>Redirecionando… <a href="index.html#contato">clique aqui</a> se não for redirecionado.</p>
+ </body>
+-
+-</html>
+\ No newline at end of file
++</html>
+diff --git a/contatoStyle.css b/contatoStyle.css
+deleted file mode 100644
+index a133f0c..0000000
+--- a/contatoStyle.css
++++ /dev/null
+@@ -1,431 +0,0 @@
+-:root {
+-    --cyanAH: #45c5f3;
+-    --corbotao: #1a9ee7;
+-    --grayAH: #6d6d6d;
+-    --text: #3b3b3b;
+-    --title: #252525;
+-    --white: #fbfafa;
+-    --offWhite: #f3f3f3c5;
+-    --transparent: #ffffff00;
+-    --lightGray: #c5c5c5;
+-}
+- 
+-*,
+-*::before,
+-*::after {
+-    box-sizing: border-box;
+-}
+- 
+-::selection {
+-    background-color: var(--cyanAH);
+-    color: var(--grayAH);
+-}
+- 
+-body {
+-    padding: 0;
+-    margin: 0;
+-    background-color: var(--white);
+-    overflow-x: hidden;
+-}
+- 
+-/* ===== NAV ===== */
+- 
+-nav {
+-    background-color: var(--offWhite);
+-    display: flex;
+-    justify-content: space-between;
+-    align-items: center;
+-    gap: clamp(20px, 5vw, 100px);
+-    padding: 15px clamp(20px, 5vw, 35px);
+-    backdrop-filter: blur(10px);
+-    -webkit-backdrop-filter: blur(10px);
+-    position: sticky;
+-    top: 0;
+-    z-index: 1000;
+-}
+-
+-.navLogo {
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-}
+-
+-.navLogo a {
+-    text-decoration: none;
+-}
+-
+-.navLogo h1 {
+-    font-family: "Inter";
+-    font-size: clamp(22px, 4vw, 30px);
+-    color: var(--title);
+-    margin: 0;
+-}
+-
+-.navLogo span {
+-    color: var(--cyanAH);
+-}
+-.navLinks {
+-    display: flex;
+-    align-items: center;
+-    gap: 40px;
+-}
+-
+-.navLinks a {
+-    color: var(--text);
+-    font-size: 16px;
+-    font-family: "Inter";
+-    text-decoration: none;
+-    transition: all .18s ease;
+-}
+-
+-.navLinks a:hover {
+-    transform: translateY(-2px);
+-    cursor: pointer;
+-    color: var(--title);
+-    font-weight: 700;
+-}
+-
+-.navMenu {
+-    display: flex;
+-    align-items: center;
+-    gap: clamp(15px, 3vw, 30px);
+-
+-}
+-
+-.menuBar {
+-    width: 40px;
+-    height: 40px;
+-}
+-
+-.perfilPic {
+-    width: 50px;
+-    height: 50px;
+-    padding: 2px;
+-    border: 2px solid var(--cyanAH);
+-    border-radius: 50%;
+-}
+-
+-.navToggle {
+-    display: none;
+-}
+-
+-.navBurger {
+-    display: none;
+-    flex-direction: column;
+-    gap: 5px;
+-    cursor: pointer;
+-    z-index: 1001;
+-}
+-
+-.navBurger span {
+-    width: 26px;
+-    height: 3px;
+-    background-color: var(--title);
+-    border-radius: 3px;
+-    transition: all .25s ease;
+-}
+-
+-.navToggle {
+-    display: none;
+-}
+- 
+-.navBurger {
+-    display: none;
+-    flex-direction: column;
+-    gap: 5px;
+-    cursor: pointer;
+-    z-index: 1001;
+-}
+- 
+-.navBurger span {
+-    width: 26px;
+-    height: 3px;
+-    background-color: var(--title);
+-    border-radius: 3px;
+-    transition: all .25s ease;
+-}
+-
+-/* ===== CONTAINER ===== */
+-
+-.container{
+-    display: flex;
+-    flex-direction: column;
+-    padding: 50px clamp(20px, 8vw, 30%);
+-}
+-
+-.container h1 {
+-    text-align: center;
+-    font-family: "Inter";
+-    font-size: 30px;
+-    color: var(--title);
+-}
+-
+-.inputBox1{
+-    display: flex;
+-    flex-wrap: wrap;
+-    gap: 60px;   
+-}
+-
+-.textInput p {
+-    font-family: "Inter";
+-    font-size: 14px;
+-}
+-
+-.inputBox1 input{
+-    flex: 1 1 200px;
+-    padding: 16px 20px;
+-    box-sizing: border-box;
+-    border: 1px solid var(--title);
+-    font-family: "Inter";
+-    font-size: 15px;
+-    
+-}
+-
+-.inputBox2{
+-    display: flex;
+-    flex-wrap: wrap;
+-    gap: 20px;   
+-}
+-
+-.inputBox2 input{
+-    flex: 1 1 200px;
+-    padding: 16px 20px;
+-    box-sizing: border-box;
+-    border: 1px solid var(--title);
+-    font-family: "Inter";
+-    font-size: 15px;
+-}
+-
+-.inputBox3 {
+-    width: 100%;
+-    max-width: 850px;
+-}
+-
+-.inputBox3 textarea {
+-    width: 100%;
+-    height: 150px;
+-    resize: none;
+-    box-sizing: border-box;
+-    padding: 15px;
+-    border: 1px solid var(--title);
+-    font-family: "Inter";
+-    font-size: 15px;
+-}
+-
+-
+-.cadButton {
+-    justify-content: right;
+-    display: flex;
+-    padding: 20px 0;
+-    max-width: 100%;
+-}
+-
+-.cadButton button {
+-    width: 100%;
+-    padding: 18px clamp(40px, 8vw, 100px);
+-    font-family: "Inter";
+-    font-size: clamp(16px, 2vw, 18px);
+-    font-weight: 600;
+-    border: none;
+-    background-color: var(--corbotao);
+-    color: var(--white);
+-    cursor: pointer;
+-    transition: background-color .18s ease, transform .18s ease;
+-}
+-
+-.cadButton button:hover {
+-    background-color: #33b3e6;
+-    transform: translateY(2px);
+-}
+-
+-/* ===== FOOTER ===== */
+-
+-.siteFooter {
+-    background-color: var(--text);
+-    padding: clamp(30px, 6vw, 60px) clamp(20px, 8vw, 200px);
+-    display: flex;
+-    flex-wrap: wrap;
+-    justify-content: space-between;
+-    gap: 50px;
+-    margin-top: 100px;
+-}
+-
+-.footerCol {
+-    flex: 1 1 200px;
+-    min-width: 200px;
+-}
+-
+-.footerAbout h3 {
+-    font-family: "Inter";
+-    font-size: 22px;
+-    font-weight: 700;
+-    color: var(--footerHeading, #fbfafa);
+-    margin: 0 0 16px 0;
+-}
+-
+-.footerMembers {
+-    list-style: none;
+-    padding: 0;
+-    margin: 0 0 20px 0;
+-}
+-
+-.footerMembers li {
+-    font-family: "Inter";
+-    font-size: 15px;
+-    color: var(--footerText, #bdbdbd);
+-    line-height: 1.8;
+-}
+-
+-.footerCopy {
+-    font-family: "Inter";
+-    font-size: 13px;
+-    color: var(--footerMuted, #8a8a8a);
+-    margin: 0;
+-}
+-
+-.footerNav h4 {
+-    font-family: "Inter";
+-    font-size: 13px;
+-    font-weight: 700;
+-    letter-spacing: 1px;
+-    text-transform: uppercase;
+-    color: var(--lightGray);
+-    margin: 0 0 18px 0;
+-}
+-
+-.footerNav ul {
+-    list-style: none;
+-    padding: 0;
+-    margin: 0;
+-}
+-
+-.footerNav li {
+-    margin-bottom: 14px;
+-}
+-
+-.footerNav a {
+-    font-family: "Inter";
+-    font-size: 15px;
+-    color: var(--offWhite);
+-    text-decoration: none;
+-    transition: color .18s ease, transform .18s ease;
+-    display: inline-block;
+-}
+-
+-.footerNav a:hover {
+-    color: var(--corbotao);
+-    transform: translateX(4px);
+-}
+-
+-.footerBrand h4 {
+-    font-family: "Inter";
+-    font-size: 19px;
+-    font-weight: 700;
+-    letter-spacing: 1px;
+-    text-transform: uppercase;
+-    color: var(--offWhite);
+-    margin: 0 0 18px 0;
+-}
+-
+-.footerBrand span{
+-    color: var(--cyanAH);
+-}
+-
+-.footerImage {
+-    width: 100%;
+-    max-width: 220px;
+-}
+-
+-.footerImage img {
+-    width: 100%;
+-    height: 100%;
+-    object-fit: cover;
+-    border-radius: 8px;
+-    display: block;
+-    border-radius: 10%;
+-}
+-
+-/* ===== RESPONSIVO ===== */
+-
+-@media (max-width: 900px) {
+-    .navLinks {
+-        display: none;
+-        position: absolute;
+-        top: 100%;
+-        left: 0;
+-        right: 0;
+-        flex-direction: column;
+-        background-color: var(--white);
+-        padding: 20px;
+-        gap: 20px;
+-        box-shadow: 0 8px 12px rgba(0, 0, 0, .08);
+-    }
+-
+-    .navToggle:checked ~ .navLinks {
+-        display: flex;
+-    }
+-
+-    .navBurger {
+-        display: flex;
+-    }
+-
+-    .container {
+-        padding: 40px clamp(20px, 6vw, 60px);
+-    }
+-
+-    .inputBox1,
+-    .inputBox2 {
+-        gap: 20px;
+-    }
+-}
+-
+-@media (max-width: 700px) {
+-    .siteFooter {
+-        flex-direction: column;
+-        gap: 40px;
+-        text-align: left;
+-    }
+-
+-    .footerCol {
+-        min-width: 100%;
+-    }
+-}
+-
+-
+-@media (max-width: 480px) {
+-    nav {
+-        padding: 12px 16px;
+-        gap: 10px;
+-    }
+- 
+-    .navLogo h1 {
+-        font-size: 20px;
+-    }
+- 
+-    .navCad {
+-        gap: 12px;
+-    }
+- 
+-    .navCad a {
+-        font-size: 14px;
+-    }
+- 
+-    .navCad button {
+-        padding: 8px 14px;
+-        font-size: 14px;
+-        border-radius: 20px;
+-    }
+-    
+-    .navBurger span {
+-        width: 22px;
+-    }
+-
+-    .container {
+-        padding: 30px 16px;
+-    }
+-
+-    .inputBox1 input,
+-    .inputBox2 input {
+-        flex: 1 1 100%;
+-    }
+-}
+\ No newline at end of file
+diff --git a/index.html b/index.html
+index 4b847c7..306caa5 100644
+--- a/index.html
++++ b/index.html
+@@ -1,77 +1,248 @@
+-<!DOCTYPE html>
+-<html lang="pt-br">
+-
+-<head>
+-    <meta charset="UTF-8">
+-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-    <link rel="stylesheet" href="indexStyle.css">
+-    <link rel="preconnect" href="https://fonts.googleapis.com">
+-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-    <link
+-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+-        rel="stylesheet">
+-        <link rel="icon" type="image/png" href="iconLogo.png">
+-    <title>AccessHire</title>
+-</head>
+-
+-<body>
+-    <nav>
+-        <div class="navLogo">
+-            <h1>Access<span>Hire</span></h1>
+-        </div>
+-        <div class="navLinks">
+-            <a href="sobreNos.html">Quem Somos</a>
+-            <a href="contato.html">Contato</a>
+-        </div>
+-        </div>
+-    </nav>
+-    <div class="topContent">
+-        <h1>
+-            A <span>plataforma</span> que te <span>conecta</span> as <span>melhores</span> vagas nas <span>melhores
+-                empresas</span>
+-        </h1>
+-        <p>Dedicado apenas à pessoas com deficiências.</p>
+-        <div class="searchBar">
+-            <img src="local.png"></img>
+-            <input type="search" class="addressSearch" placeholder="Estado, cidade ou CEP">
+-            <img src="search.png"></img>
+-            <input type="search" class="positionSearch" placeholder="Cargo ou palavra-chave">
+-            <button>Buscar Vagas</button>
+-        </div>
+-    </div>
+-    <footer class="siteFooter">
+- 
+-        <div class="footerCol footerAbout">
+-            <h3>INTEGRANTES</h3>
+-            <ul class="footerMembers">
+-                <li>Diego André Rantes Davila</li>
+-                <li>Guilherme Akira Suma</li>
+-                <li>Guilherme Isaac de Oliveria Almeida</li>
+-                <li>Guilherme Pereira Maciel</li>
+-                <li>Gustavo dos Santos Ferreira</li>
+-            </ul>
+-            <p class="footerCopy">© 2026 AcessHire</p>
+-        </div>
+-     
+-        <div class="footerCol footerNav">
+-            <h4>NAVEGAÇÃO</h4>
+-            <ul>
+-                <li><a href="sobreNos.html">Quem Somos</a></li>
+-                <li><a href="vagas.html">Vagas</a></li>
+-                <li><a href="contato.html">Contato</a></li>
+-                <li><a href="login.html">Entrar</a></li>
+-                <li><a href="cadastro.html">Cadastre-se</a></li>
+-            </ul>
+-        </div>
+-     
+-        <div class="footerCol footerBrand">
+-            <h4>ACCESS<span>HIRE</span></h4>
+-            <div class="footerImage">
+-                <img src="logo.png" alt="LOGO">
+-            </div>
+-        </div>
+-     
+-    </footer>
+-</body>
+-
+-</html>
+\ No newline at end of file
++<!DOCTYPE html>
++<html lang="pt-br">
++
++<head>
++    <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    <meta name="description" content="AccessHire: plataforma de empregabilidade inclusiva que conecta pessoas com deficiência às melhores vagas e empresas.">
++    <title>AccessHire</title>
++    <link rel="icon" type="image/png" href="iconLogo.png">
++    <link rel="preconnect" href="https://fonts.googleapis.com">
++    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
++    <link
++        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@700&display=swap"
++        rel="stylesheet">
++    <link rel="stylesheet" href="indexStyle.css">
++</head>
++
++<body>
++    <nav class="nav">
++        <a class="navLogo" href="#inicio" aria-label="AccessHire - início">Access<span>Hire</span></a>
++
++        <input type="checkbox" id="navToggle" class="navToggle" aria-hidden="true">
++        <label for="navToggle" class="navBurger" aria-label="Abrir menu">
++            <span></span><span></span><span></span>
++        </label>
++
++        <div class="navLinks">
++            <a href="#quem-somos">Quem Somos</a>
++            <a href="#contato">Contato</a>
++        </div>
++    </nav>
++
++    <main>
++        <!-- ===== INÍCIO ===== -->
++        <section id="inicio" class="hero">
++            <h1>
++                A <span>plataforma</span> que te <span>conecta</span> às <span>melhores</span> vagas nas
++                <span>melhores empresas</span>
++            </h1>
++            <p>Dedicado apenas a pessoas com deficiência.</p>
++
++            <form class="searchBar" role="search" onsubmit="return false">
++                <label class="searchField">
++                    <img src="local.png" alt="" width="40" height="40">
++                    <input type="search" class="addressSearch" placeholder="Estado, cidade ou CEP"
++                        aria-label="Estado, cidade ou CEP">
++                </label>
++                <label class="searchField">
++                    <img src="search.png" alt="" width="40" height="40">
++                    <input type="search" class="positionSearch" placeholder="Cargo ou palavra-chave"
++                        aria-label="Cargo ou palavra-chave">
++                </label>
++                <button type="submit">Buscar Vagas</button>
++            </form>
++        </section>
++
++        <!-- ===== QUEM SOMOS ===== -->
++        <section id="quem-somos" class="section">
++            <div class="about">
++                <div class="aboutLogo">
++                    <img src="logo.png" alt="Logo AccessHire" width="200" height="200">
++                    <p>Access<span>Hire</span></p>
++                </div>
++                <div class="aboutText">
++                    <h2>Quem Somos</h2>
++                    <p>O AccessHire é uma plataforma de empregabilidade inclusiva criada para conectar pessoas com
++                        deficiência a empresas e oportunidades profissionais. O projeto nasceu da necessidade de
++                        reduzir barreiras de acessibilidade, preconceito e dificuldade de acesso ao mercado de
++                        trabalho.</p>
++                    <p>Por meio da tecnologia, buscamos tornar os processos de recrutamento mais acessíveis, justos e
++                        eficientes, valorizando as habilidades e o potencial de cada profissional. Nosso propósito é
++                        contribuir para um mercado de trabalho mais diverso, acessível e igualitário, aproximando
++                        talentos de oportunidades que realmente correspondam às suas competências.</p>
++                    <p><strong>Nossa missão:</strong> promover a inclusão profissional por meio da tecnologia,
++                        conectando talentos a oportunidades acessíveis e alinhadas às suas habilidades.</p>
++                    <p><strong>Nossa visão:</strong> ser uma referência em empregabilidade inclusiva no Brasil,
++                        contribuindo para um mercado mais acessível e diverso.</p>
++                    <p><strong>Nossos valores:</strong> inclusão, acessibilidade, respeito à diversidade, inovação,
++                        empatia, ética e valorização do talento.</p>
++                </div>
++            </div>
++
++            <div class="team">
++                <h2>Integrantes</h2>
++                <div class="teamPhotos">
++                    <figure class="member">
++                        <img src="Akira.jpg" alt="Guilherme Akira" loading="lazy" width="170" height="170">
++                        <figcaption>Guilherme Akira</figcaption>
++                    </figure>
++                    <figure class="member">
++                        <img src="isaac.png" alt="Guilherme Isaac" loading="lazy" width="170" height="170">
++                        <figcaption>Guilherme Isaac</figcaption>
++                    </figure>
++                    <figure class="member">
++                        <img src="pereira.png" alt="Guilherme Pereira" loading="lazy" width="170" height="170">
++                        <figcaption>Guilherme Pereira</figcaption>
++                    </figure>
++                    <figure class="member">
++                        <img src="gustavo.jpg" alt="Gustavo dos Santos" loading="lazy" width="170" height="170">
++                        <figcaption>Gustavo dos Santos</figcaption>
++                    </figure>
++                    <figure class="member">
++                        <img src="diego.jpeg" alt="Diego Davila" loading="lazy" width="170" height="170">
++                        <figcaption>Diego Davila</figcaption>
++                    </figure>
++                </div>
++
++                <p class="teamIntro">O AccessHire foi desenvolvido por uma equipe de estudantes de Desenvolvimento de
++                    Sistemas, unida pelo propósito de utilizar a tecnologia como ferramenta de inclusão profissional.
++                    Cada integrante contribuiu em diferentes etapas do projeto, desde o planejamento e desenvolvimento
++                    até o design e a documentação.</p>
++
++                <dl class="roles">
++                    <div>
++                        <dt>Diego André Rantes Davila</dt>
++                        <dd>Responsável pela programação e desenvolvimento da aplicação.</dd>
++                    </div>
++                    <div>
++                        <dt>Guilherme Akira Suma</dt>
++                        <dd>Responsável pelo design e pela construção da identidade visual e das interfaces.</dd>
++                    </div>
++                    <div>
++                        <dt>Guilherme Isaac de Oliveira Almeida</dt>
++                        <dd>Responsável pelo design e pela elaboração das interfaces da plataforma.</dd>
++                    </div>
++                    <div>
++                        <dt>Guilherme Pereira Maciel</dt>
++                        <dd>Participação no desenvolvimento, documentação e organização do projeto.</dd>
++                    </div>
++                    <div>
++                        <dt>Gustavo dos Santos Ferreira</dt>
++                        <dd>Responsável pela programação e desenvolvimento da aplicação.</dd>
++                    </div>
++                </dl>
++
++                <p class="teamOutro">Além das funções principais, todos os integrantes colaboraram na documentação e
++                    nas demais etapas necessárias para transformar a proposta do AccessHire em uma solução funcional
++                    e acessível.</p>
++            </div>
++
++            <div class="video">
++                <h2>Vídeo Pitch</h2>
++                <div class="videoFrame">
++                    <iframe src="https://www.youtube.com/embed/7xEz6NunWDo?si=Ip4TdvQyPmMXTkrR"
++                        title="Vídeo pitch do AccessHire" loading="lazy" frameborder="0"
++                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
++                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
++                </div>
++            </div>
++
++            <div class="support">
++                <h2>Apoio</h2>
++                <div class="supportLogos">
++                    <img src="etecLogo.png" alt="Etec" loading="lazy">
++                    <img src="cpsLogo.png" alt="Centro Paula Souza" loading="lazy">
++                    <img src="govSP.png" alt="Governo do Estado de São Paulo" loading="lazy">
++                </div>
++            </div>
++        </section>
++
++        <!-- ===== CONTATO ===== -->
++        <section id="contato" class="section contact">
++            <h2>Entre em contato</h2>
++
++            <form class="contactForm">
++                <div class="formRow formRow3">
++                    <div class="field">
++                        <label for="nome">Nome</label>
++                        <input type="text" id="nome" name="nome" placeholder="Nome" autocomplete="name" required>
++                    </div>
++                    <div class="field">
++                        <label for="email">Email</label>
++                        <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required>
++                    </div>
++                    <div class="field">
++                        <label for="telefone">Telefone com DDD</label>
++                        <input type="tel" id="telefone" name="telefone" placeholder="(xx) xxxxx-xxxx"
++                            autocomplete="tel">
++                    </div>
++                </div>
++
++                <div class="formRow formRow2">
++                    <div class="field">
++                        <label for="assunto">Assunto</label>
++                        <input type="text" id="assunto" name="assunto" placeholder="Qual o tema da conversa?">
++                    </div>
++                    <div class="field">
++                        <label for="origem">Como nos conheceu?</label>
++                        <input type="text" id="origem" name="origem" placeholder="Conte para gente!">
++                    </div>
++                </div>
++
++                <div class="field">
++                    <label for="mensagem">Mensagem</label>
++                    <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem" rows="6"></textarea>
++                </div>
++
++                <div class="formActions">
++                    <button type="submit">Enviar</button>
++                </div>
++            </form>
++        </section>
++    </main>
++
++    <footer class="siteFooter">
++        <div class="footerCol footerAbout">
++            <h3>INTEGRANTES</h3>
++            <ul class="footerMembers">
++                <li>Diego André Rantes Davila</li>
++                <li>Guilherme Akira Suma</li>
++                <li>Guilherme Isaac de Oliveira Almeida</li>
++                <li>Guilherme Pereira Maciel</li>
++                <li>Gustavo dos Santos Ferreira</li>
++            </ul>
++            <p class="footerCopy">© 2026 AccessHire</p>
++        </div>
++
++        <div class="footerCol footerNav">
++            <h4>NAVEGAÇÃO</h4>
++            <ul>
++                <li><a href="#quem-somos">Quem Somos</a></li>
++                <li><a href="vagas.html">Vagas</a></li>
++                <li><a href="#contato">Contato</a></li>
++                <li><a href="login.html">Entrar</a></li>
++                <li><a href="cadastro.html">Cadastre-se</a></li>
++            </ul>
++        </div>
++
++        <div class="footerCol footerBrand">
++            <h4>ACCESS<span>HIRE</span></h4>
++            <div class="footerImage">
++                <img src="logo.png" alt="Logo AccessHire" loading="lazy">
++            </div>
++        </div>
++    </footer>
++
++    <script>
++        // Fecha o menu mobile ao clicar em um link de âncora
++        (function () {
++            var toggle = document.getElementById('navToggle');
++            document.querySelectorAll('.navLinks a').forEach(function (a) {
++                a.addEventListener('click', function () { toggle.checked = false; });
++            });
++        })();
++    </script>
++</body>
++
++</html>
+diff --git a/indexStyle.css b/indexStyle.css
+index 1a97089..fd1b6be 100644
+--- a/indexStyle.css
++++ b/indexStyle.css
+@@ -1,453 +1,772 @@
+-:root {
+-    --cyanAH: #45c5f3;
+-    --corbotao: #1a9ee7;
+-    --grayAH: #6d6d6d;
+-    --text: #3b3b3b;
+-    --title: #252525;
+-    --white: #fbfafa;
+-    --offWhite: #f3f3f3c5;
+-    --transparent: #ffffff00;
+-    --lightGray: #c5c5c5;
+-}
+- 
+-*,
+-*::before,
+-*::after {
+-    box-sizing: border-box;
+-}
+-
+-::selection {
+-    background-color: var(--cyanAH);
+-    color: var(--grayAH);
+-}
+-
+-body {
+-    padding: 0;
+-    margin: 0;
+-    background-color: var(--white);
+-    overflow-x: hidden;
+-}
+-
+-/* ===== NAV ===== */
+-
+-nav {
+-    background-color: var(--offWhite);
+-    display: flex;
+-    justify-content: space-between;
+-    align-items: center;
+-    gap: clamp(20px, 5vw, 100px);
+-    padding: 15px clamp(20px, 5vw, 35px);
+-    backdrop-filter: blur(10px);
+-    -webkit-backdrop-filter: blur(10px);
+-    position: sticky;
+-    top: 0;
+-    z-index: 1000;
+-}
+-
+-.navLogo {
+-    display: flex;
+-    align-items: center;
+-    gap: 20px;
+-}
+-
+-.navLogo h1 {
+-    font-family: "Inter";
+-    font-size: clamp(22px, 4vw, 30px);
+-    color: var(--title);
+-    margin: 0;
+-    white-space: nowrap;
+-}
+-
+-.navLogo span {
+-    color: var(--cyanAH);
+-}
+-
+-.navLinks {
+-    display: flex;
+-    align-items: center;
+-    gap: 40px;
+-}
+-
+-.navLinks a {
+-    color: var(--text);
+-    font-size: 16px;
+-    font-family: "Inter";
+-    text-decoration: none;
+-    transition: all .18s ease;
+-}
+-
+-.navLinks a:hover {
+-    transform: translateY(-2px);
+-    cursor: pointer;
+-    color: var(--title);
+-    font-weight: 700;
+-}
+-
+-.navCad {
+-    display: flex;
+-    align-items: center;
+-    gap: clamp(15px, 3vw, 50px);
+-}
+-
+-.navCad a {
+-    font-size: 18px;
+-    font-weight: 700;
+-    font-family: "Inter";
+-    text-decoration: none;
+-    color: var(--cyanAH);
+-    transition: all .18s ease-in-out;
+-    white-space: nowrap;
+-}
+-
+-.navCad a:hover {
+-    transform: translateY(-2px);
+-    cursor: pointer;
+-}
+-
+-.navCad button {
+-    padding: 10px clamp(15px, 3vw, 25px);
+-    background-color: var(--cyanAH);
+-    border: none;
+-    border-radius: 30px;
+-    font-family: "Roboto";
+-    font-size: clamp(16px, 2vw, 25px);
+-    font-weight: 700;
+-    color: var(--white);
+-    transition: all .18s ease;
+-    white-space: nowrap;
+-}
+-
+-.navCad button:hover {
+-    transform: translateY(2px);
+-    cursor: pointer;
+-}
+-
+-.navToggle {
+-    display: none;
+-}
+-
+-.navBurger {
+-    display: none;
+-    flex-direction: column;
+-    gap: 5px;
+-    cursor: pointer;
+-    z-index: 1001;
+-}
+-
+-.navBurger span {
+-    width: 26px;
+-    height: 3px;
+-    background-color: var(--title);
+-    border-radius: 3px;
+-    transition: all .25s ease;
+-}
+-
+-/* ===== TOP CONTENT ===== */
+-
+-.topContent {
+-    padding: clamp(50px, 10vw, 100px) clamp(20px, 8vw, 200px);
+-}
+-
+-.topContent h1 {
+-    text-align: center;
+-    font-size: clamp(28px, 5vw, 50px);
+-    font-family: "Inter";
+-    color: var(--title);
+-    line-height: 1.3;
+-    margin: 0 0 20px 0;
+-}
+-
+-.topContent span {
+-    font-weight: 1000;
+-    color: var(--cyanAH);
+-}
+-
+-.topContent p {
+-    text-align: center;
+-    color: var(--grayAH);
+-    font-family: "Inter";
+-    font-size: clamp(15px, 2vw, 18px);
+-}
+-
+-/* ===== SEARCH BAR ===== */
+-
+-.searchBar {
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    flex-wrap: wrap;
+-    padding: 20px 30px;
+-    background-color: var(--white);
+-    border-radius: 30px;
+-    gap: 10px;
+-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+-    width: fit-content;
+-    max-width: 90%;
+-    margin: 50px auto;
+-}
+-
+-.searchBar img {
+-    width: 40px;
+-    -webkit-user-select: none;
+-    -moz-user-select: none;
+-    -ms-user-select: none;
+-    user-select: none;
+-    flex-shrink: 0;
+-}
+-
+-.searchBar input {
+-    border: none;
+-    background-color: var(--white);
+-    padding: 10px;
+-    font-family: "Inter";
+-    min-width: 0;
+-}
+-
+-.searchBar input:focus {
+-    outline: none;
+-    border-bottom: 1px solid var(--title);
+-}
+-
+-.searchBar input[type="search"]::-webkit-search-cancel-button,
+-input[type="search"]::-webkit-search-decoration {
+-    -webkit-appearance: none;
+-    appearance: none;
+-}
+-
+-.searchBar button {
+-    padding: 10px 15px;
+-    background-color: var(--cyanAH);
+-    border: none;
+-    border-radius: 30px;
+-    font-family: "Roboto";
+-    font-size: 20px;
+-    font-weight: 700;
+-    color: var(--white);
+-    transition: all .18s ease;
+-    white-space: nowrap;
+-}
+-
+-.searchBar button:hover {
+-    transform: translateY(3px);
+-    cursor: pointer;
+-}
+-
+-/* ===== FOOTER ===== */
+-
+-.siteFooter {
+-    background-color: var(--text);
+-    padding: clamp(30px, 6vw, 60px) clamp(20px, 8vw, 200px);
+-    display: flex;
+-    flex-wrap: wrap;
+-    justify-content: space-between;
+-    gap: 50px;
+-    margin-top: 100px;
+-}
+-
+-.footerCol {
+-    flex: 1 1 200px;
+-    min-width: 200px;
+-}
+-
+-.footerAbout h3 {
+-    font-family: "Inter";
+-    font-size: 22px;
+-    font-weight: 700;
+-    color: var(--footerHeading, #fbfafa);
+-    margin: 0 0 16px 0;
+-}
+-
+-.footerMembers {
+-    list-style: none;
+-    padding: 0;
+-    margin: 0 0 20px 0;
+-}
+-
+-.footerMembers li {
+-    font-family: "Inter";
+-    font-size: 15px;
+-    color: var(--footerText, #bdbdbd);
+-    line-height: 1.8;
+-}
+-
+-.footerCopy {
+-    font-family: "Inter";
+-    font-size: 13px;
+-    color: var(--footerMuted, #8a8a8a);
+-    margin: 0;
+-}
+-
+-.footerNav h4 {
+-    font-family: "Inter";
+-    font-size: 13px;
+-    font-weight: 700;
+-    letter-spacing: 1px;
+-    text-transform: uppercase;
+-    color: var(--lightGray);
+-    margin: 0 0 18px 0;
+-}
+-
+-.footerNav ul {
+-    list-style: none;
+-    padding: 0;
+-    margin: 0;
+-}
+-
+-.footerNav li {
+-    margin-bottom: 14px;
+-}
+-
+-.footerNav a {
+-    font-family: "Inter";
+-    font-size: 15px;
+-    color: var(--offWhite);
+-    text-decoration: none;
+-    transition: color .18s ease, transform .18s ease;
+-    display: inline-block;
+-}
+-
+-.footerNav a:hover {
+-    color: var(--corbotao);
+-    transform: translateX(4px);
+-}
+-
+-
+-
+-.footerBrand h4 {
+-    font-family: "Inter";
+-    font-size: 19px;
+-    font-weight: 700;
+-    letter-spacing: 1px;
+-    text-transform: uppercase;
+-    color: var(--offWhite);
+-    margin: 0 0 18px 0;
+-}
+-
+-.footerBrand span{
+-    color: var(--cyanAH);
+-}
+-
+-.footerImage {
+-    width: 100%;
+-    max-width: 220px;
+-}
+-
+-.footerImage img {
+-    width: 100%;
+-    height: 100%;
+-    object-fit: cover;
+-    border-radius: 8px;
+-    display: block;
+-    border-radius: 10%;
+-}
+-
+-/* ===== RESPONSIVO ===== */
+-
+-@media (max-width: 900px) {
+-    .navLinks {
+-        position: fixed;
+-        top: 0;
+-        right: -100%;
+-        height: 100vh;
+-        width: min(70vw, 320px);
+-        background-color: var(--offWhite);
+-        flex-direction: column;
+-        justify-content: center;
+-        gap: 30px;
+-        overflow-y: auto;
+-        transition: right .3s ease;
+-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+-    }
+-
+-    .navToggle:checked~.navLinks {
+-        right: 0;
+-    }
+-
+-    .navBurger {
+-        display: flex;
+-    }
+-
+-    .navToggle:checked~.navBurger span:nth-child(1) {
+-        transform: translateY(8px) rotate(45deg);
+-    }
+-
+-    .navToggle:checked~.navBurger span:nth-child(2) {
+-        opacity: 0;
+-    }
+-
+-    .navToggle:checked~.navBurger span:nth-child(3) {
+-        transform: translateY(-8px) rotate(-45deg);
+-    }
+-
+-}
+-
+-/* Mobile: barra de busca empilha em coluna */
+-@media (max-width: 600px) {
+-    .searchBar {
+-        flex-direction: column;
+-        align-items: stretch;
+-        width: 90%;
+-        border-radius: 20px;
+-    }
+-
+-    .searchBar input {
+-        text-align: center;
+-        border-bottom: 1px solid var(--offWhite);
+-        padding: 12px;
+-    }
+-
+-    .searchBar img {
+-        display: none;
+-    }
+-
+-    .searchBar button {
+-        margin-top: 10px;
+-        width: 100%;
+-    }
+-
+-    .navCad button {
+-        padding: 8px 16px;
+-    }
+-}
+-
+-
+-@media (max-width: 480px) {
+-    nav {
+-        padding: 12px 16px;
+-        gap: 10px;
+-    }
+-
+-    .navLogo h1 {
+-        font-size: 20px;
+-    }
+-
+-    .navCad {
+-        gap: 12px;
+-    }
+-
+-    .navCad a {
+-        font-size: 14px;
+-    }
+-
+-    .navCad button {
+-        padding: 8px 14px;
+-        font-size: 14px;
+-        border-radius: 20px;
+-    }
+-
+-    .navBurger span {
+-        width: 22px;
+-    }
+-}
+-
+-@media (max-width: 700px) {
+-    .siteFooter {
+-        flex-direction: column;
+-        gap: 40px;
+-        text-align: left;
+-    }
+-
+-    .footerCol {
+-        min-width: 100%;
+-    }
+-}
+\ No newline at end of file
++/* ===== VARIÁVEIS ===== */
++
++:root {
++    --cyanAH: #45c5f3;
++    --corbotao: #1a9ee7;
++    --grayAH: #6d6d6d;
++    --text: #3b3b3b;
++    --title: #252525;
++    --white: #fbfafa;
++    --offWhite: #f3f3f3;
++    --lightGray: #c5c5c5;
++    --radius: 14px;
++    --pad-x: clamp(20px, 6vw, 120px);
++    --max: 1100px;
++    --nav-h: 68px;
++}
++
++/* ===== RESET / BASE ===== */
++
++*,
++*::before,
++*::after {
++    box-sizing: border-box;
++}
++
++html {
++    scroll-behavior: smooth;
++    scroll-padding-top: var(--nav-h);
++    -webkit-text-size-adjust: 100%;
++}
++
++body {
++    margin: 0;
++    background-color: var(--white);
++    color: var(--text);
++    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
++    line-height: 1.6;
++    overflow-x: hidden;
++}
++
++img {
++    max-width: 100%;
++    height: auto;
++    display: block;
++}
++
++h1,
++h2,
++h3,
++h4 {
++    color: var(--title);
++    line-height: 1.25;
++}
++
++::selection {
++    background-color: var(--cyanAH);
++    color: var(--title);
++}
++
++:focus-visible {
++    outline: 3px solid var(--corbotao);
++    outline-offset: 2px;
++}
++
++@media (prefers-reduced-motion: reduce) {
++    html {
++        scroll-behavior: auto;
++    }
++
++    * {
++        transition: none !important;
++    }
++}
++
++/* ===== NAV ===== */
++
++.nav {
++    position: sticky;
++    top: 0;
++    z-index: 1000;
++    min-height: var(--nav-h);
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: 20px;
++    padding: 12px var(--pad-x);
++    background-color: rgba(243, 243, 243, 0.85);
++    backdrop-filter: blur(10px);
++    -webkit-backdrop-filter: blur(10px);
++    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
++}
++
++.navLogo {
++    font-size: clamp(22px, 4vw, 30px);
++    font-weight: 800;
++    color: var(--title);
++    text-decoration: none;
++    white-space: nowrap;
++}
++
++.navLogo span {
++    color: var(--cyanAH);
++}
++
++.navLinks {
++    display: flex;
++    align-items: center;
++    gap: 40px;
++}
++
++.navLinks a {
++    color: var(--text);
++    font-size: 16px;
++    font-weight: 500;
++    text-decoration: none;
++    padding: 6px 0;
++    border-bottom: 2px solid transparent;
++    transition: color .18s ease, border-color .18s ease;
++}
++
++.navLinks a:hover {
++    color: var(--title);
++    border-bottom-color: var(--cyanAH);
++}
++
++.navToggle {
++    position: absolute;
++    opacity: 0;
++    pointer-events: none;
++}
++
++.navBurger {
++    display: none;
++    flex-direction: column;
++    justify-content: center;
++    gap: 5px;
++    width: 44px;
++    height: 44px;
++    padding: 0 9px;
++    cursor: pointer;
++    z-index: 1001;
++}
++
++.navBurger span {
++    height: 3px;
++    background-color: var(--title);
++    border-radius: 3px;
++    transition: transform .25s ease, opacity .25s ease;
++}
++
++.navToggle:focus-visible~.navBurger {
++    outline: 3px solid var(--corbotao);
++    border-radius: 8px;
++}
++
++/* ===== SEÇÕES (comum) ===== */
++
++.section {
++    padding: clamp(50px, 8vw, 90px) var(--pad-x);
++    max-width: calc(var(--max) + 2 * var(--pad-x));
++    margin: 0 auto;
++}
++
++.section h2 {
++    font-size: clamp(26px, 4vw, 34px);
++    font-weight: 800;
++    margin: 0 0 24px;
++    text-align: center;
++}
++
++/* ===== HERO ===== */
++
++.hero {
++    padding: clamp(50px, 10vw, 100px) var(--pad-x) clamp(40px, 8vw, 70px);
++    text-align: center;
++    scroll-margin-top: 0;
++}
++
++.hero h1 {
++    max-width: 22ch;
++    margin: 0 auto 20px;
++    font-size: clamp(28px, 5.2vw, 52px);
++    font-weight: 700;
++    line-height: 1.25;
++    text-wrap: balance;
++}
++
++.hero h1 span {
++    font-weight: 800;
++    color: var(--cyanAH);
++}
++
++.hero>p {
++    margin: 0;
++    color: var(--grayAH);
++    font-size: clamp(15px, 2vw, 18px);
++}
++
++/* ===== BARRA DE BUSCA ===== */
++
++.searchBar {
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    gap: 10px;
++    width: fit-content;
++    max-width: 100%;
++    margin: clamp(30px, 6vw, 50px) auto 0;
++    padding: 16px 24px;
++    background-color: var(--white);
++    border-radius: 30px;
++    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
++}
++
++.searchField {
++    display: flex;
++    align-items: center;
++    gap: 6px;
++    min-width: 0;
++}
++
++.searchField img {
++    width: 36px;
++    height: 36px;
++    flex-shrink: 0;
++    user-select: none;
++    -webkit-user-select: none;
++}
++
++.searchBar input {
++    width: 220px;
++    min-width: 0;
++    border: none;
++    border-bottom: 1px solid transparent;
++    background-color: transparent;
++    padding: 10px;
++    font-family: inherit;
++    font-size: 15px;
++    color: var(--title);
++}
++
++.searchBar input:focus {
++    outline: none;
++    border-bottom-color: var(--title);
++}
++
++.searchBar input[type="search"]::-webkit-search-cancel-button,
++.searchBar input[type="search"]::-webkit-search-decoration {
++    -webkit-appearance: none;
++    appearance: none;
++}
++
++.searchBar button {
++    padding: 12px 22px;
++    background-color: var(--cyanAH);
++    border: none;
++    border-radius: 30px;
++    font-family: "Roboto", sans-serif;
++    font-size: 18px;
++    font-weight: 700;
++    color: var(--white);
++    white-space: nowrap;
++    cursor: pointer;
++    transition: transform .18s ease, background-color .18s ease;
++}
++
++.searchBar button:hover {
++    background-color: var(--corbotao);
++    transform: translateY(2px);
++}
++
++/* ===== QUEM SOMOS ===== */
++
++#quem-somos {
++    border-top: 1px solid rgba(69, 197, 243, 0.4);
++}
++
++.about {
++    display: flex;
++    align-items: center;
++    gap: clamp(30px, 6vw, 80px);
++    padding-bottom: clamp(40px, 6vw, 70px);
++    border-bottom: 1px solid var(--cyanAH);
++}
++
++.aboutLogo {
++    flex: 0 0 auto;
++    display: flex;
++    flex-direction: column;
++    align-items: center;
++    text-align: center;
++}
++
++.aboutLogo img {
++    width: clamp(140px, 20vw, 200px);
++    height: auto;
++    border-radius: 10%;
++}
++
++.aboutLogo p {
++    margin: 12px 0 0;
++    font-size: clamp(22px, 3vw, 30px);
++    font-weight: 800;
++    color: var(--title);
++}
++
++.aboutLogo span {
++    color: var(--cyanAH);
++}
++
++.aboutText {
++    flex: 1 1 0;
++    min-width: 0;
++}
++
++.aboutText h2 {
++    text-align: left;
++}
++
++.aboutText p {
++    margin: 0 0 14px;
++    font-size: clamp(16px, 1.8vw, 18px);
++    text-align: justify;
++    hyphens: auto;
++}
++
++.aboutText strong {
++    color: var(--title);
++}
++
++/* ===== INTEGRANTES ===== */
++
++.team {
++    padding: clamp(40px, 6vw, 60px) 0 0;
++    text-align: center;
++}
++
++.teamPhotos {
++    display: flex;
++    flex-wrap: wrap;
++    justify-content: center;
++    gap: clamp(16px, 3vw, 30px);
++    margin: 0 0 clamp(30px, 5vw, 50px);
++}
++
++.member {
++    margin: 0;
++    width: clamp(120px, 18vw, 170px);
++    display: flex;
++    flex-direction: column;
++    align-items: center;
++}
++
++.member img {
++    width: 100%;
++    aspect-ratio: 1;
++    object-fit: cover;
++    border-radius: 50%;
++    padding: 5px;
++    border: 2px solid var(--corbotao);
++}
++
++.member figcaption {
++    margin-top: 10px;
++    font-size: clamp(15px, 1.8vw, 18px);
++    font-weight: 600;
++    color: var(--title);
++    text-align: center;
++}
++
++.teamIntro,
++.teamOutro {
++    max-width: 800px;
++    margin: 0 auto 30px;
++    font-size: clamp(16px, 1.8vw, 18px);
++    text-align: justify;
++    hyphens: auto;
++}
++
++.teamOutro {
++    margin: 30px auto 0;
++}
++
++.roles {
++    display: flex;
++    flex-wrap: wrap;
++    justify-content: center;
++    gap: 16px;
++    margin: 0;
++    text-align: left;
++}
++
++.roles>div {
++    flex: 1 1 280px;
++    max-width: 340px;
++    padding: 20px;
++    background-color: var(--offWhite);
++    border-left: 4px solid var(--corbotao);
++    border-radius: 0 var(--radius) var(--radius) 0;
++}
++
++.roles dt {
++    font-weight: 700;
++    color: var(--title);
++    margin-bottom: 4px;
++}
++
++.roles dd {
++    margin: 0;
++    font-size: 15px;
++}
++
++/* ===== VÍDEO ===== */
++
++.video {
++    padding-top: clamp(40px, 6vw, 70px);
++    text-align: center;
++}
++
++.videoFrame {
++    position: relative;
++    width: 100%;
++    max-width: 800px;
++    margin: 0 auto;
++    aspect-ratio: 16 / 9;
++    border-radius: var(--radius);
++    overflow: hidden;
++    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
++    background-color: #000;
++}
++
++.videoFrame iframe {
++    position: absolute;
++    inset: 0;
++    width: 100%;
++    height: 100%;
++    border: 0;
++}
++
++/* ===== APOIO ===== */
++
++.support {
++    padding-top: clamp(40px, 6vw, 70px);
++    text-align: center;
++}
++
++.supportLogos {
++    display: grid;
++    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
++    align-items: center;
++    gap: clamp(20px, 4vw, 50px);
++}
++
++.supportLogos img {
++    width: 100%;
++    height: clamp(100px, 16vw, 180px);
++    object-fit: contain;
++}
++
++/* ===== CONTATO ===== */
++
++.contact {
++    max-width: calc(900px + 2 * var(--pad-x));
++}
++
++.contactForm {
++    display: flex;
++    flex-direction: column;
++    gap: 20px;
++}
++
++.formRow {
++    display: grid;
++    gap: 20px;
++}
++
++.formRow3 {
++    grid-template-columns: repeat(3, 1fr);
++}
++
++.formRow2 {
++    grid-template-columns: repeat(2, 1fr);
++}
++
++.field {
++    display: flex;
++    flex-direction: column;
++    gap: 6px;
++    min-width: 0;
++}
++
++.field label {
++    font-size: 14px;
++    font-weight: 500;
++    color: var(--title);
++}
++
++.field input,
++.field textarea {
++    width: 100%;
++    padding: 14px 16px;
++    border: 1px solid var(--grayAH);
++    border-radius: 8px;
++    background-color: #fff;
++    font-family: inherit;
++    font-size: 16px;
++    /* 16px evita zoom automático no iOS */
++    color: var(--title);
++    transition: border-color .18s ease, box-shadow .18s ease;
++}
++
++.field textarea {
++    min-height: 150px;
++    resize: vertical;
++}
++
++.field input:focus,
++.field textarea:focus {
++    outline: none;
++    border-color: var(--corbotao);
++    box-shadow: 0 0 0 3px rgba(26, 158, 231, 0.25);
++}
++
++.formActions {
++    display: flex;
++    justify-content: flex-end;
++}
++
++.formActions button {
++    padding: 16px clamp(40px, 8vw, 90px);
++    border: none;
++    border-radius: 8px;
++    background-color: var(--corbotao);
++    color: var(--white);
++    font-family: inherit;
++    font-size: 17px;
++    font-weight: 600;
++    cursor: pointer;
++    transition: background-color .18s ease, transform .18s ease;
++}
++
++.formActions button:hover {
++    background-color: #33b3e6;
++    transform: translateY(2px);
++}
++
++/* ===== FOOTER ===== */
++
++.siteFooter {
++    display: flex;
++    flex-wrap: wrap;
++    justify-content: space-between;
++    gap: 40px 50px;
++    padding: clamp(30px, 6vw, 60px) var(--pad-x);
++    background-color: var(--text);
++}
++
++.footerCol {
++    flex: 1 1 200px;
++    min-width: 0;
++}
++
++.footerAbout h3 {
++    margin: 0 0 16px;
++    font-size: 22px;
++    font-weight: 700;
++    color: var(--white);
++}
++
++.footerMembers {
++    list-style: none;
++    margin: 0 0 20px;
++    padding: 0;
++}
++
++.footerMembers li {
++    font-size: 15px;
++    line-height: 1.8;
++    color: #bdbdbd;
++}
++
++.footerCopy {
++    margin: 0;
++    font-size: 13px;
++    color: #a0a0a0;
++}
++
++.footerNav h4,
++.footerBrand h4 {
++    margin: 0 0 18px;
++    font-size: 14px;
++    font-weight: 700;
++    letter-spacing: 1px;
++    text-transform: uppercase;
++    color: var(--lightGray);
++}
++
++.footerBrand h4 {
++    font-size: 19px;
++    color: var(--offWhite);
++}
++
++.footerBrand span {
++    color: var(--cyanAH);
++}
++
++.footerNav ul {
++    list-style: none;
++    margin: 0;
++    padding: 0;
++}
++
++.footerNav li {
++    margin-bottom: 14px;
++}
++
++.footerNav a {
++    display: inline-block;
++    font-size: 15px;
++    color: var(--offWhite);
++    text-decoration: none;
++    transition: color .18s ease, transform .18s ease;
++}
++
++.footerNav a:hover {
++    color: var(--cyanAH);
++    transform: translateX(4px);
++}
++
++.footerImage {
++    width: 100%;
++    max-width: 220px;
++}
++
++.footerImage img {
++    width: 100%;
++    border-radius: 10%;
++}
++
++/* ===== RESPONSIVO ===== */
++
++/* Tablet */
++@media (max-width: 900px) {
++    :root {
++        --nav-h: 62px;
++    }
++
++    .navBurger {
++        display: flex;
++    }
++
++    .navLinks {
++        position: fixed;
++        top: 0;
++        right: 0;
++        height: 100dvh;
++        width: min(75vw, 320px);
++        flex-direction: column;
++        justify-content: center;
++        gap: 30px;
++        padding: 20px;
++        background-color: var(--white);
++        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
++        transform: scaleX(.92);
++        transform-origin: right center;
++        opacity: 0;
++        visibility: hidden;
++        transition: transform .25s ease, opacity .25s ease, visibility .25s;
++    }
++
++    .navLinks a {
++        font-size: 20px;
++    }
++
++    .navToggle:checked~.navLinks {
++        transform: scaleX(1);
++        opacity: 1;
++        visibility: visible;
++    }
++
++    .navToggle:checked~.navBurger span:nth-child(1) {
++        transform: translateY(8px) rotate(45deg);
++    }
++
++    .navToggle:checked~.navBurger span:nth-child(2) {
++        opacity: 0;
++    }
++
++    .navToggle:checked~.navBurger span:nth-child(3) {
++        transform: translateY(-8px) rotate(-45deg);
++    }
++
++    .about {
++        flex-direction: column;
++        text-align: center;
++    }
++
++    .aboutText h2 {
++        text-align: center;
++    }
++
++    .formRow3 {
++        grid-template-columns: 1fr 1fr;
++    }
++
++    .formRow3 .field:first-child {
++        grid-column: 1 / -1;
++    }
++}
++
++/* Barra de busca empilhada */
++@media (max-width: 760px) {
++    .searchBar {
++        flex-direction: column;
++        align-items: stretch;
++        width: 100%;
++        max-width: 480px;
++        padding: 18px;
++        border-radius: 20px;
++    }
++
++    .searchField {
++        border-bottom: 1px solid var(--offWhite);
++    }
++
++    .searchField input {
++        flex: 1;
++        width: 100%;
++    }
++
++    .searchBar button {
++        width: 100%;
++        margin-top: 6px;
++    }
++}
++
++/* Celular */
++@media (max-width: 600px) {
++    .formRow2,
++    .formRow3 {
++        grid-template-columns: 1fr;
++    }
++
++    .formActions button {
++        width: 100%;
++    }
++
++    .aboutText p,
++    .teamIntro,
++    .teamOutro {
++        text-align: left;
++        hyphens: none;
++    }
++
++    .siteFooter {
++        flex-direction: column;
++    }
++
++    .footerCol {
++        flex-basis: auto;
++    }
++}
++
++@media (max-width: 380px) {
++    .hero h1 {
++        font-size: 26px;
++    }
++
++    .member {
++        width: 110px;
++    }
++}
+diff --git a/sobreNos.html b/sobreNos.html
+index 4928eb6..b3fd79f 100644
+--- a/sobreNos.html
++++ b/sobreNos.html
+@@ -1,160 +1,14 @@
+ <!DOCTYPE html>
+ <html lang="pt-br">
+-
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-    <link rel="stylesheet" href="sobreNosStyle.css">
+-    <link rel="preconnect" href="https://fonts.googleapis.com">
+-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-    <link
+-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+-        rel="stylesheet">
+-        <link rel="icon" type="image/png" href="iconLogo.png">
+-    <title>AccesHire</title>
++    <title>AccessHire</title>
++    <link rel="canonical" href="index.html#quem-somos">
++    <meta http-equiv="refresh" content="0; url=index.html#quem-somos">
++    <script>location.replace("index.html#quem-somos");</script>
+ </head>
+-
+ <body>
+-    <nav>
+-        <div class="navLogo">
+-            <a href="index.html">
+-                <h1>Access<span>Hire</span></h1>
+-            </a>
+-        </div>
+-        <div class="navLinks">
+-            <a>Quem Somos</a>
+-            <a href="contato.html">Contato</a>
+-        </div>
+-        </div>
+-    </nav>
+-    <div class="container">
+-        <div class="topContent">
+-            <div class="logo">
+-                <img src="logo.png" alt="LOGO">
+-                <p>Access<span>Hire</span></p>
+-            </div>
+-            <div class="topText">
+-                <h1>Quem Somos</h1>
+-                <p> O AccessHire é uma plataforma de empregabilidade inclusiva criada para conectar pessoas com
+-                    deficiência a
+-                    empresas e oportunidades profissionais. O projeto nasceu da necessidade de reduzir barreiras de
+-                    acessibilidade, preconceito e dificuldade de acesso ao mercado de trabalho.
+-                    Por meio da tecnologia, buscamos tornar os processos de recrutamento mais acessíveis, justos e
+-                    eficientes, valorizando as habilidades e o potencial de cada profissional.
+-                    Nosso propósito é contribuir para um mercado de trabalho mais diverso, acessível e igualitário,
+-                    aproximando talentos de oportunidades que realmente correspondam às suas competências.
+-                    Nossa missão: promover a inclusão profissional por meio da tecnologia, conectando talentos a
+-                    oportunidades acessíveis e alinhadas às suas habilidades.
+-                    Nossa visão: ser uma referência em empregabilidade inclusiva no Brasil, contribuindo para um mercado
+-                    mais acessível e diverso.
+-                    Nossos valores: inclusão, acessibilidade, respeito à diversidade, inovação, empatia, ética e
+-                    valorização
+-                    do talento.</p>
+-            </div>
+-        </div>
+-        <div class="Integrantes">
+-            <h1>Integrantes</h1>
+-            <div class="imgsBox">
+-                <div class="integCircle">
+-                    <img src="Akira.jpg" alt="">
+-                    <p>Guilherme Akira</p>
+-                </div>
+-                <div class="integCircle">
+-                    <img src="isaac.png" alt="">
+-                    <p>Guilherme Isaac</p>
+-                </div>
+-                <div class="integCircle">
+-                    <img src="pereira.png" alt="">
+-                    <p>Guilherme Pereira</p>
+-                </div>
+-                <div class="integCircle">
+-                    <img src="gustavo.jpg" alt="">
+-                    <p>Gustavo dos Santos</p>
+-                </div>
+-                <div class="integCircle">
+-                    <img src="diego.jpeg" alt="">
+-                    <p>Diego Davila</p>
+-                </div>
+-            </div>
+-            <div class="cardBox">
+-                <div class="cardText1">
+-                    <p>O AccessHire foi desenvolvida por uma equipe de estudantes de Desenvolvimento de Sistemas, unida
+-                        pelo propósito de utilizar a tecnologia como ferramenta de inclusão profissional. Cada
+-                        integrante contribuiu em diferentes etapas do projeto, desde o planejamento e desenvolvimento
+-                        até o design e a documentação.
+-                        Diego André Rantes Davila
+-                        Responsável pela programação e desenvolvimento da aplicação.
+-                        Guilherme Akira Suma
+-                        Responsável pelo design e pela construção da identidade visual e das interfaces.</p>
+-                </div>
+-                <div class="cardText2">
+-                    <p>Guilherme Isaac de Oliveira Almeida
+-                        Responsável pelo design e pela elaboração das interfaces da plataforma.
+-                        Guilherme Pereira Maciel
+-                        Participação no desenvolvimento, documentação e organização do projeto.
+-                        Gustavo dos Santos Ferreira
+-                        Responsável pela programação e desenvolvimento da aplicação.
+-                        Além das funções principais, todos os integrantes colaboraram na documentação e nas demais
+-                        etapas necessárias para transformar a proposta da AcessHire em uma solução funcional e
+-                        acessível.
+-                    </p>
+-                </div>
+-            </div>
+-        </div>
+-
+-        <div class="video">
+-            <h1>Vídeo Pitch</h1>
+-
+-            <div class="hubVideo">
+-                <iframe width="560" height="315" src="https://www.youtube.com/embed/7xEz6NunWDo?si=Ip4TdvQyPmMXTkrR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+-            </div>
+-
+-
+-        </div>
+-
+-        <div class="apoio">
+-            <h1>Apoio</h1>
+-            <div class="apoioBox">
+-                <img src="etecLogo.png" alt="">
+-                <img src="cpsLogo.png" alt="">
+-                <img src="govSP.png" alt="">
+-            </div>
+-        </div>
+-    </div>
+-
+-    <footer class="siteFooter">
+-
+-        <div class="footerCol footerAbout">
+-            <h3>INTEGRANTES</h3>
+-            <ul class="footerMembers">
+-                <li>Diego André Rantes Davila</li>
+-                <li>Guilherme Akira Suma</li>
+-                <li>Guilherme Isaac de Oliveria Almeida</li>
+-                <li>Guilherme Pereira Maciel</li>
+-                <li>Gustavo dos Santos Ferreira</li>
+-            </ul>
+-            <p class="footerCopy">© 2026 AcessHire</p>
+-        </div>
+-
+-        <div class="footerCol footerNav">
+-            <h4>NAVEGAÇÃO</h4>
+-            <ul>
+-                <li><a href="sobreNos.html">Quem Somos</a></li>
+-                <li><a href="vagas.html">Vagas</a></li>
+-                <li><a href="contato.html">Contato</a></li>
+-                <li><a href="login.html">Entrar</a></li>
+-                <li><a href="cadastro.html">Cadastre-se</a></li>
+-            </ul>
+-        </div>
+-
+-        <div class="footerCol footerBrand">
+-            <h4>ACCESS<span>HIRE</span></h4>
+-            <div class="footerImage">
+-                <img src="logo.png" alt="LOGO">
+-            </div>
+-        </div>
+-
+-    </footer>
++    <p>Redirecionando… <a href="index.html#quem-somos">clique aqui</a> se não for redirecionado.</p>
+ </body>
+-
+-</html>
+\ No newline at end of file
++</html>
+diff --git a/sobreNosStyle.css b/sobreNosStyle.css
+deleted file mode 100644
+index 3ab1903..0000000
+--- a/sobreNosStyle.css
++++ /dev/null
+@@ -1,537 +0,0 @@
+-:root {
+-    --cyanAH: #45c5f3;
+-    --corbotao: #1a9ee7;
+-    --grayAH: #6d6d6d;
+-    --text: #3b3b3b;
+-    --title: #252525;
+-    --white: #fbfafa;
+-    --offWhite: #f3f3f3c5;
+-    --transparent: #ffffff00;
+-    --lightGray: #c5c5c5;
+-}
+- 
+-*,
+-*::before,
+-*::after {
+-    box-sizing: border-box;
+-}
+-
+-::selection {
+-    background-color: var(--cyanAH);
+-    color: var(--grayAH);
+-}
+-
+-body {
+-    padding: 0;
+-    margin: 0;
+-    background-color: var(--white);
+-    overflow-x: hidden;
+-}
+-
+-/* ===== NAV ===== */
+-
+-nav {
+-    background-color: var(--offWhite);
+-    display: flex;
+-    justify-content: space-between;
+-    align-items: center;
+-    gap: clamp(20px, 5vw, 100px);
+-    padding: 15px clamp(20px, 5vw, 35px);
+-    backdrop-filter: blur(10px);
+-    -webkit-backdrop-filter: blur(10px);
+-    position: sticky;
+-    top: 0;
+-    z-index: 1000;
+-}
+-
+-.navLogo {
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-}
+-
+-.navLogo a {
+-    text-decoration: none;
+-}
+-
+-.navLogo h1 {
+-    font-family: "Inter";
+-    font-size: clamp(22px, 4vw, 30px);
+-    color: var(--title);
+-    margin: 0;
+-}
+-
+-.navLogo span {
+-    color: var(--cyanAH);
+-}
+-
+-.navLinks {
+-    display: flex;
+-    align-items: center;
+-    gap: 40px;
+-}
+-
+-.navLinks a {
+-    color: var(--text);
+-    font-size: 16px;
+-    font-family: "Inter";
+-    text-decoration: none;
+-    transition: all .18s ease;
+-}
+-
+-.navLinks a:hover {
+-    transform: translateY(-2px);
+-    cursor: pointer;
+-    color: var(--title);
+-    font-weight: 700;
+-}
+-
+-.navCad {
+-    display: flex;
+-    align-items: center;
+-    gap: clamp(15px, 3vw, 50px);
+-}
+-
+-.navCad a {
+-    font-size: 18px;
+-    font-weight: 700;
+-    font-family: "Inter";
+-    text-decoration: none;
+-    color: var(--cyanAH);
+-    transition: all .18s ease-in-out;
+-    white-space: nowrap;
+-}
+-
+-.navCad a:hover {
+-    transform: translateY(-2px);
+-    cursor: pointer;
+-}
+-
+-.navCad button {
+-    padding: 10px clamp(15px, 3vw, 25px);
+-    background-color: var(--cyanAH);
+-    border: none;
+-    border-radius: 30px;
+-    font-family: "Roboto";
+-    font-size: clamp(16px, 2vw, 25px);
+-    font-weight: 700;
+-    color: var(--white);
+-    transition: all .18s ease;
+-    white-space: nowrap;
+-}
+-
+-.navCad button:hover {
+-    transform: translateY(2px);
+-    cursor: pointer;
+-}
+-
+-.navMenu {
+-    display: flex;
+-    align-items: center;
+-    gap: clamp(15px, 3vw, 30px);
+-
+-}
+-
+-.menuBar {
+-    width: 40px;
+-    height: 40px;
+-}
+-
+-.perfilPic {
+-    width: 50px;
+-    height: 50px;
+-    padding: 2px;
+-    border: 2px solid var(--cyanAH);
+-    border-radius: 50%;
+-}
+-
+-.navToggle {
+-    display: none;
+-}
+-
+-.navBurger {
+-    display: none;
+-    flex-direction: column;
+-    gap: 5px;
+-    cursor: pointer;
+-    z-index: 1001;
+-}
+-
+-.navBurger span {
+-    width: 26px;
+-    height: 3px;
+-    background-color: var(--title);
+-    border-radius: 3px;
+-    transition: all .25s ease;
+-}
+-
+-
+-/* ===== CONTAINER ===== */
+-
+-.container {
+-    padding: clamp(40px, 10vw, 100px) clamp(20px, 15vw, 300px);
+-}
+-
+-/* ===== TOP CONTENT ===== */
+-
+-.topContent {
+-    padding: 0px 0px 70px ;
+-    border-bottom: 1px solid var(--cyanAH);
+-    display: flex;
+-    flex-wrap: wrap;
+-    justify-content: space-between;
+-    align-items: center;
+-    gap: 80px;
+-}
+-
+-.topText {
+-    flex: 1 1 300px;
+-}
+-
+-.topText h1{
+-    font-family: "Inter";
+-    font-size: clamp(24px, 4vw, 30px);
+-    margin: 0;
+-    color: var(--title);
+-}
+-
+-.topText p {
+-    font-family: "Inter";
+-    font-size: clamp(16px, 2vw, 20px);
+-    color: var(--text);
+-    text-align: justify;
+-}
+-
+-.logo {
+-    display: flex;
+-    flex-direction: column;
+-    align-items: center;
+-}
+-
+-.logo img {
+-    width: 200px;
+-    height: 200px;
+-    max-width: 100%;
+-    border-radius: 10%;
+-}
+-
+-.logo p {
+-    font-size: clamp(22px, 3vw, 30px);
+-    font-family: "Inter";
+-    font-weight: 800;
+-    color: var(--title);
+-}
+-
+-.logo span {
+-    color: var(--cyanAH);
+-}
+-
+-
+-/* ===== INTEGRANTES ===== */
+-
+-.Integrantes {
+-    margin: 30px 0;
+-    display: flex;
+-    flex-direction: column;
+-    align-items: center;
+-}
+-
+-.Integrantes h1{
+-    font-family: "Inter";
+-    font-size: 30px;
+-    color: var(--title);
+-}
+-
+-.imgsBox {
+-    display: flex;
+-    flex-wrap: wrap;
+-    align-items: flex-start;
+-    justify-content: center;
+-    gap: 20px;
+-    margin: clamp(30px, 6vw, 70px) 0;
+-}
+-
+-.imgsBox img {
+-    width: 170px;
+-    height: 170px;
+-    border-radius: 50%;
+-    padding: 5px;
+-    border: 2px solid var(--corbotao);
+-}
+-
+-.integCircle {
+-    display: flex;
+-    flex-direction: column;
+-    align-items: center;
+-}
+-
+-.integCircle p{
+-    color: var(--title);
+-    font-family: "Inter";
+-    font-size: 22px;
+-    font-weight: 650;
+-    max-width: 99%;
+-    text-align: center;
+-}
+-
+-.cardBox {
+-    display: flex;
+-    flex-wrap: wrap;
+-    align-items: center;
+-}
+-
+-.cardText1 {
+-    flex: 1 1 280px;
+-    padding: 35px;
+-    border-right: 1px solid var(--corbotao);
+-}
+-
+-.cardText1 p {
+-    font-size: 20px;
+-    color: var(--text);
+-    font-family: "Inter";
+-    text-align: justify;
+-}
+-
+-.cardText2 {
+-    flex: 1 1 280px;
+-    padding: 35px;
+-    border-left: 1px solid var(--corbotao);
+-}
+-
+-.cardText2 p {
+-    font-size: 20px;
+-    color: var(--text);
+-    font-family: "Inter";
+-    text-align: justify;
+-}
+-
+-/* ===== APOIO ===== */
+-
+-.apoio {
+-    display: flex;
+-    flex-direction: column;
+-    justify-content: space-between;
+-    align-items: center;
+-    gap: 70px;
+-}
+-
+-.apoio h1 {
+-    margin-top: 70px;
+-    font-family: "Inter";
+-    font-size: clamp(28px, 4vw, 40px);
+-    color: var(--title);
+-    font-weight: 800;
+-}
+-
+-.apoioBox {
+-    display: flex;
+-    flex-wrap: wrap;
+-    align-items: center;
+-    justify-content: space-between;
+-    gap: 50px;
+-    width: 100%;
+-}
+-
+-.apoioBox img {
+-    flex: 1 1 200px;
+-    width: 100%;
+-    height: 200px;
+-    object-fit: contain;
+-}
+-
+-/* ===== FOOTER ===== */
+-
+-.siteFooter {
+-    background-color: var(--text);
+-    padding: clamp(30px, 6vw, 60px) clamp(20px, 8vw, 200px);
+-    display: flex;
+-    flex-wrap: wrap;
+-    justify-content: space-between;
+-    gap: 50px;
+-    margin-top: 100px;
+-}
+-
+-.footerCol {
+-    flex: 1 1 200px;
+-    min-width: 200px;
+-}
+-
+-.footerAbout h3 {
+-    font-family: "Inter";
+-    font-size: 22px;
+-    font-weight: 700;
+-    color: var(--footerHeading, #fbfafa);
+-    margin: 0 0 16px 0;
+-}
+-
+-.footerMembers {
+-    list-style: none;
+-    padding: 0;
+-    margin: 0 0 20px 0;
+-}
+-
+-.footerMembers li {
+-    font-family: "Inter";
+-    font-size: 15px;
+-    color: var(--footerText, #bdbdbd);
+-    line-height: 1.8;
+-}
+-
+-.footerCopy {
+-    font-family: "Inter";
+-    font-size: 13px;
+-    color: var(--footerMuted, #8a8a8a);
+-    margin: 0;
+-}
+-
+-.footerNav h4 {
+-    font-family: "Inter";
+-    font-size: 13px;
+-    font-weight: 700;
+-    letter-spacing: 1px;
+-    text-transform: uppercase;
+-    color: var(--lightGray);
+-    margin: 0 0 18px 0;
+-}
+-
+-.footerNav ul {
+-    list-style: none;
+-    padding: 0;
+-    margin: 0;
+-}
+-
+-.footerNav li {
+-    margin-bottom: 14px;
+-}
+-
+-.footerNav a {
+-    font-family: "Inter";
+-    font-size: 15px;
+-    color: var(--offWhite);
+-    text-decoration: none;
+-    transition: color .18s ease, transform .18s ease;
+-    display: inline-block;
+-}
+-
+-.footerNav a:hover {
+-    color: var(--corbotao);
+-    transform: translateX(4px);
+-}
+-
+-.footerBrand h4 {
+-    font-family: "Inter";
+-    font-size: 19px;
+-    font-weight: 700;
+-    letter-spacing: 1px;
+-    text-transform: uppercase;
+-    color: var(--offWhite);
+-    margin: 0 0 18px 0;
+-}
+-
+-.footerBrand span{
+-    color: var(--cyanAH);
+-}
+-
+-.footerImage {
+-    width: 100%;
+-    max-width: 220px;
+-}
+-
+-.footerImage img {
+-    width: 100%;
+-    height: 100%;
+-    object-fit: cover;
+-    border-radius: 8px;
+-    display: block;
+-    border-radius: 10%;
+-}
+-
+-.video{
+-    margin: 30px 0;
+-    display: flex;
+-    flex-direction: column;
+-    align-items: center;
+-}
+-
+-.video h1{
+-    font-family: "Inter";
+-    font-size: 30px;
+-    color: var(--title);
+-}
+-
+-/* ===== RESPONSIVO ===== */
+-
+-@media (max-width: 900px) {
+-    .navLinks {
+-        position: fixed;
+-        top: 0;
+-        right: -100%;
+-        height: 100vh;
+-        width: min(70vw, 320px);
+-        background-color: var(--offWhite);
+-        flex-direction: column;
+-        justify-content: center;
+-        gap: 30px;
+-        overflow-y: auto;
+-        transition: right .3s ease;
+-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+-    }
+-
+-    .navToggle:checked~.navLinks {
+-        right: 0;
+-    }
+-
+-    .navBurger {
+-        display: flex;
+-    }
+-
+-    .navToggle:checked~.navBurger span:nth-child(1) {
+-        transform: translateY(8px) rotate(45deg);
+-    }
+-
+-    .navToggle:checked~.navBurger span:nth-child(2) {
+-        opacity: 0;
+-    }
+-
+-    .navToggle:checked~.navBurger span:nth-child(3) {
+-        transform: translateY(-8px) rotate(-45deg);
+-    }
+-}
+-
+-@media (max-width: 700px) {
+-    .siteFooter {
+-        flex-direction: column;
+-        gap: 40px;
+-        text-align: left;
+-    }
+-
+-    .footerCol {
+-        min-width: 100%;
+-    }
+-
+-    .cardText1,
+-    .cardText2 {
+-        border: none;
+-        padding: 20px 0;
+-    }
+-
+-    .cardText2 {
+-        border-top: 1px solid var(--corbotao);
+-    }
+-}
+-
+-@media (max-width: 480px) {
+-    .topContent {
+-        gap: 40px;
+-    }
+-
+-    .imgsBox {
+-        gap: 16px;
+-    }
+-
+-    .imgsBox img {
+-        width: 130px;
+-        height: 130px;
+-    }
+-}
+\ No newline at end of file
+-- 
+2.43.0
+
